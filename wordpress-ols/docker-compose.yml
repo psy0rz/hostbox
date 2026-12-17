@@ -3,7 +3,7 @@
 # Dont forget to install the Redis Object Cache plugin: https://wordpress.org/plugins/redis-cache/
 # Add this to wp-config.php and activate it:
 #   define( 'WP_REDIS_HOST', 'redis' );
-# 
+#
 # Dont forget to install the Litespeed cache plugin: https://wordpress.org/plugins/litespeed-cache/
 # Activate it and Apply a caching preset.
 #
@@ -23,11 +23,11 @@ services:
     image: litespeedtech/openlitespeed:${OLS_VERSION}
 
     # Use this if you want a sendmail binary that mails to 'mail' host:
-    # build: 
+    # build:
     #  context: ./build/ols
-    #  args: 
+    #  args:
     #     - OLS_VERSION=${OLS_VERSION}
-       
+
     stop_grace_period: 0s
 
 
@@ -44,17 +44,17 @@ services:
       #https
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.entrypoints=websecure
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=${TRAEFIK_RULE}
-      # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls.certresolver=myzerossl 
+      # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls.certresolver=myzerossl
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls=true
 
       # add X-forwarded headers
       # - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-headers-forwarded.headers.customrequestheaders.X-Forwarded-Proto=https
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.middlewares=${COMPOSE_PROJECT_NAME}-headers-forwarded
-      
+
       # service port
       - traefik.http.services.${COMPOSE_PROJECT_NAME}.loadbalancer.server.port=80
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.service=${COMPOSE_PROJECT_NAME}
-      
+
     ports:
      - 127.0.0.1:${HTTP_PORT}:80
 
@@ -62,13 +62,16 @@ services:
       - wordpress:/var/www/vhosts/localhost/html
       # see https://github.com/litespeedtech/ols-docker-env/issues/77
       - logs:/usr/local/lsws/logs/
+      # see https://github.com/litespeedtech/ols-docker-env/issues/132
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp73/etc/php/7.3/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp74/etc/php/7.4/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp80/etc/php/8.0/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp81/etc/php/8.1/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp82/etc/php/8.2/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp83/etc/php/8.3/mods-available/zzz-custom-php.ini:ro
-      - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp85/etc/php/8.4/mods-available/zzz-custom-php.ini:ro
+      - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp84/etc/php/8.4/mods-available/zzz-custom-php.ini:ro
+      - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp85/etc/php/8.5/mods-available/zzz-custom-php.ini:ro
+      - /root/portainer-templates/wordpress-ols/zzz-custom-php.ini:/usr/local/lsws/lsphp86/etc/php/8.6/mods-available/zzz-custom-php.ini:ro
       - /root/portainer-templates/wordpress-ols/conf:/usr/local/lsws/conf:ro
       - /root/portainer-templates/wordpress-ols/entrypoint.sh:/entrypoint.sh:ro
 
@@ -97,7 +100,7 @@ services:
 
   # mail:
   #   image: mwader/postfix-relay
-  #   environment: 
+  #   environment:
   #     - POSTFIX_myhostname=${POSTFIX_HOSTNAME}
 
   #   restart: unless-stopped
@@ -137,4 +140,3 @@ volumes:
     driver: ${VOLUME_DRIVER-zfs}
   logs:
     driver: ${VOLUME_DRIVER-zfs}
-    
