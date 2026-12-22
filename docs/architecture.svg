@@ -85,31 +85,23 @@
   <line class="traffic" x1="640" y1="80" x2="640" y2="118" marker-end="url(#traffic-arrow)"/>
   <text class="label" x="648" y="104">https</text>
 
-  <!-- Site stacks -->
+  <!-- Site stacks: general examples, not a list of all templates -->
   <rect class="panel" x="40" y="280" width="430" height="254" rx="10"/>
   <text class="panel-title" x="60" y="306">Site stacks</text>
-  <text class="label" x="60" y="324">One stack per site, from Portainer templates</text>
+  <text class="label" x="60" y="324">One stack per site or app, from Portainer templates</text>
   <g>
-    <rect class="component" x="60" y="338" width="190" height="30" rx="6"/>
-    <text class="title" x="155" y="358" text-anchor="middle">WordPress</text>
-    <rect class="component" x="260" y="338" width="190" height="30" rx="6"/>
-    <text class="title" x="355" y="358" text-anchor="middle">WordPress LiteSpeed</text>
-    <rect class="component" x="60" y="376" width="190" height="30" rx="6"/>
-    <text class="title" x="155" y="396" text-anchor="middle">Grav CMS</text>
-    <rect class="component" x="260" y="376" width="190" height="30" rx="6"/>
-    <text class="title" x="355" y="396" text-anchor="middle">Magento 2</text>
-    <rect class="component" x="60" y="414" width="190" height="30" rx="6"/>
-    <text class="title" x="155" y="434" text-anchor="middle">Symfony LiteSpeed</text>
-    <rect class="component" x="260" y="414" width="190" height="30" rx="6"/>
-    <text class="title" x="355" y="434" text-anchor="middle">Nextcloud</text>
-    <rect class="component" x="60" y="452" width="190" height="30" rx="6"/>
-    <text class="title" x="155" y="472" text-anchor="middle">Shared MariaDB</text>
-    <rect class="component" x="260" y="452" width="190" height="30" rx="6"/>
-    <text class="title" x="355" y="472" text-anchor="middle">phpMyAdmin</text>
-    <rect class="component" x="60" y="490" width="190" height="30" rx="6"/>
-    <text class="title" x="155" y="510" text-anchor="middle">MikoPBX</text>
-    <rect class="component" x="260" y="490" width="190" height="30" rx="6"/>
-    <text class="title" x="355" y="510" text-anchor="middle">Mailchannels relay</text>
+    <rect class="component" x="60" y="344" width="190" height="76" rx="8"/>
+    <text class="title" x="155" y="378" text-anchor="middle">Websites</text>
+    <text class="role" x="155" y="396" text-anchor="middle">CMS, blogs and web shops</text>
+    <rect class="component" x="260" y="344" width="190" height="76" rx="8"/>
+    <text class="title" x="355" y="378" text-anchor="middle">Web applications</text>
+    <text class="role" x="355" y="396" text-anchor="middle">file sharing, automation</text>
+    <rect class="component" x="60" y="436" width="190" height="76" rx="8"/>
+    <text class="title" x="155" y="470" text-anchor="middle">Databases</text>
+    <text class="role" x="155" y="488" text-anchor="middle">private or shared</text>
+    <rect class="component" x="260" y="436" width="190" height="76" rx="8"/>
+    <text class="title" x="355" y="470" text-anchor="middle">Other services</text>
+    <text class="role" x="355" y="488" text-anchor="middle">mail relay, MQTT, SSH</text>
   </g>
   <line class="traffic" x1="400" y1="230" x2="400" y2="278" marker-end="url(#traffic-arrow)"/>
   <text class="label" x="408" y="258">routes</text>

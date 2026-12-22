@@ -13,7 +13,7 @@ Hostbox turns one Docker server into a hosting platform. `core/` is the platform
 | `core/` | The core stack. Start it with `setup.sh`, not with Portainer. |
 | `zmigrate/` | Python tool (standard library only) that moves a stack and its ZFS volumes to a different server. Refer to `zmigrate/README.md`. |
 | `restore/`, `mariadb/restore/` | Small ZFS snapshot and restore scripts for the server. |
-| `docs/architecture.svg`, `logo/` | Images for the README. The architecture image contains a list of the templates. |
+| `docs/architecture.svg`, `logo/` | Images for the README. The architecture image shows general examples of stacks, not a list of the templates. |
 | `upload.sh`, `autoupload.sh` | Copy the working tree to `<host>:portainer-templates` with rsync. Do not run them unless the user asks. |
 
 ## How a deployment works
@@ -139,7 +139,6 @@ These problems exist now. Do not copy them. Remove an item from this list when y
 - `magento/docker-compose.yml`: the source path of `fixes.ini` contains `/root/portainer-templates` two times.
 - `nextcloud/docker-compose.yml`: the source and the destination of the `z_fix-restrictions.conf` mount are reversed.
 - `phpmyadmin` and `mailchannels` have `VOLUME_DRIVER` in the template, but they have no volumes.
-- `docs/architecture.svg` does not show the OpenSSH server, Mosquitto and Node-RED templates.
 
 ## Maintain this file
 
