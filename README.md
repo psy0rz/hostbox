@@ -145,7 +145,7 @@ Nobody knows the password of the Portainer internal admin. If Authelia does not 
 1. In Portainer, go to Settings.
 2. In the App templates field, enter this URL:
 
-   <https://raw.githubusercontent.com/psy0rz/portainer-templates/main/templates.json>
+   <https://raw.githubusercontent.com/psy0rz/hostbox/main/templates.json>
 
 To use the templates:
 

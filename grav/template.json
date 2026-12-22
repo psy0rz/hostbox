@@ -4,7 +4,7 @@
     "description": "Default official Grav CMS image",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "grav/docker-compose.yml"
     },
     "env": [

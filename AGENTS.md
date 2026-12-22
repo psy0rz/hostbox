@@ -89,7 +89,7 @@ The Mailchannels stack has the host name `mail` (port 25, no login) on `proxynet
 
 - Use 4 spaces for indentation. Use `"type": 3` (compose stack) and `"platform": "linux"`.
 - Do not add an `id`. The build script numbers the templates in directory order. An `id` can change safely, because Portainer replaces it with the position in the list.
-- `repository.url` is always `https://github.com/psy0rz/portainer-templates`.
+- `repository.url` is always `https://github.com/psy0rz/hostbox`.
 - Each `env` item has `name`, `label`, `default` and usually `description`. Use `select` for a fixed list of values.
 - Put `TRAEFIK_RULE` first for web stacks. The default is an example rule with `example.com`.
 - Put `VOLUME_DRIVER` last. Copy the block from another template.

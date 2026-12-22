@@ -5,7 +5,7 @@
     "note": "<h1>You'll have to unpack and install symfony yourself.</h1>",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "symfony-ols/docker-compose.yml"
     },
     "env": [

@@ -5,7 +5,7 @@
     "note": "The login protects only the editor. HTTP endpoints and dashboards in your flows are public. See stack editor for more info.",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "nodered/docker-compose.yml"
     },
     "env": [

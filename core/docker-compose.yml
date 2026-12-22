@@ -2,7 +2,7 @@
 # Its a treafik + portainer + watchtower + victorialogs + crowdsec stack.
 # Use on Alpinebox (https://github.com/psy0rz/alpinebox) with ZFS docker volume support.
 
-# https://raw.githubusercontent.com/psy0rz/portainer-templates/main/templates.json
+# https://raw.githubusercontent.com/psy0rz/hostbox/main/templates.json
 
 # Admin interfaces live under ADMIN_PREFIX (default /server-manager):
 #   Overview:          https://host/server-manager/

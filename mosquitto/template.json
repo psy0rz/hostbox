@@ -5,7 +5,7 @@
     "note": "The MQTT port and the websocket port are not encrypted. Use secure websockets (wss) over the internet. See stack editor for more info.",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "mosquitto/docker-compose.yml"
     },
     "env": [

@@ -8,7 +8,7 @@
             "description": "Default official Grav CMS image",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "grav/docker-compose.yml"
             },
             "env": [
@@ -68,7 +68,7 @@
             "note": "",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "magento/docker-compose.yml"
             },
             "env": [
@@ -183,7 +183,7 @@
             "description": "Receives mail via proxynet smtp (no auth), and relays it to mailchannels",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "mailchannels/docker-compose.yml"
             },
             "env": [
@@ -230,7 +230,7 @@
             "note": "",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "mariadb/docker-compose.yml"
             },
             "env": [
@@ -270,7 +270,7 @@
             "note": "<h1>Ddont forget to chown storage and cf volumes to www user 1011</h1>",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "mikopbx/docker-compose.yml"
             },
             "env": [
@@ -324,7 +324,7 @@
             "note": "The MQTT port and the websocket port are not encrypted. Use secure websockets (wss) over the internet. See stack editor for more info.",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "mosquitto/docker-compose.yml"
             },
             "env": [
@@ -401,7 +401,7 @@
             "note": "",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "nextcloud/docker-compose.yml"
             },
             "env": [
@@ -444,7 +444,7 @@
             "note": "The login protects only the editor. HTTP endpoints and dashboards in your flows are public. See stack editor for more info.",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "nodered/docker-compose.yml"
             },
             "env": [
@@ -510,7 +510,7 @@
             "note": "",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "openssh-server/docker-compose.yml"
             },
             "env": [
@@ -621,7 +621,7 @@
             "description": "PHPMyadmin behind url prefix, in dbnet",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "phpmyadmin/docker-compose.yml"
             },
             "env": [
@@ -687,7 +687,7 @@
             "note": "<h1>You'll have to unpack and install symfony yourself.</h1>",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "symfony-ols/docker-compose.yml"
             },
             "env": [
@@ -758,7 +758,7 @@
             "note": "<h1>You'll have to unpack and install wordpress yourself.</h1> <h1>Do not forget to install redis and litespeed plugins. See stack editor for more info. </h1>",
             "platform": "linux",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "wordpress-ols/docker-compose.yml"
             },
             "env": [
@@ -829,7 +829,7 @@
             "platform": "linux",
             "note": "<h1>Do not forget to install redis plugin. See stack editor for more info. </h1>",
             "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
+                "url": "https://github.com/psy0rz/hostbox",
                 "stackfile": "wordpress/docker-compose.yml"
             },
             "env": [

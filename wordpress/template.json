@@ -5,7 +5,7 @@
     "platform": "linux",
     "note": "<h1>Do not forget to install redis plugin. See stack editor for more info. </h1>",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "wordpress/docker-compose.yml"
     },
     "env": [

@@ -25,7 +25,7 @@ cd "$(dirname "$0")"
 AUTHELIA_IMAGE=authelia/authelia:4
 CURL_IMAGE=curlimages/curl:8.11.1
 PORTAINER_RESET_PASSWORD_IMAGE=portainer/helper-reset-password:latest
-TEMPLATES_URL=https://raw.githubusercontent.com/psy0rz/portainer-templates/main/templates.json
+TEMPLATES_URL=https://raw.githubusercontent.com/psy0rz/hostbox/main/templates.json
 SECRETS_DIR=authelia/secrets
 CROWDSEC_SECRETS_DIR=crowdsec/secrets
 

@@ -5,7 +5,7 @@
     "note": "",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "mariadb/docker-compose.yml"
     },
     "env": [

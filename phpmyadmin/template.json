@@ -4,7 +4,7 @@
     "description": "PHPMyadmin behind url prefix, in dbnet",
     "platform": "linux",
     "repository": {
-        "url": "https://github.com/psy0rz/portainer-templates",
+        "url": "https://github.com/psy0rz/hostbox",
         "stackfile": "phpmyadmin/docker-compose.yml"
     },
     "env": [
