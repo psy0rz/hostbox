@@ -11,7 +11,6 @@ Hostbox turns one Docker server into a hosting platform. `core/` is the platform
 | `templates.json` | The Portainer app templates list. Portainer reads it from the `main` branch on GitHub. `build-templates.sh` generates it: do not edit it. |
 | `build-templates.sh` | Builds `templates.json` from all `<stack>/template.json` files. It needs `jq`. |
 | `core/` | The core stack. Start it with `setup.sh`, not with Portainer. |
-| `stats/` | Grafana and VictoriaMetrics. It has no template. |
 | `zmigrate/` | Python tool (standard library only) that moves a stack and its ZFS volumes to a different server. Refer to `zmigrate/README.md`. |
 | `restore/`, `mariadb/restore/` | Small ZFS snapshot and restore scripts for the server. |
 | `docs/architecture.svg`, `logo/` | Images for the README. The architecture image contains a list of the templates. |

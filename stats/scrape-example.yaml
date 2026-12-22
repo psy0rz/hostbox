@@ -1,5 +1,0 @@
-scrape_configs:
-  - job_name: traefik
-    static_configs:
-      - targets: 
-          - https://docker1.bla.nl/traefik/metrics
