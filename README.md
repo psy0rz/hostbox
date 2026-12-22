@@ -164,6 +164,7 @@ These templates are available:
 * PHPMyAdmin
 * MikoPBX
 * Mailchannels relay
+* OpenSSH server
 
 ## Backups
 

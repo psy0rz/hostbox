@@ -1,0 +1,42 @@
+# OpenSSH server, for ssh, sftp and scp access to a separate container.
+#
+# Connect with: ssh -p SSH_PORT SSH_USER@host
+#
+# The home directory of the user is /config. The host keys and authorized_keys are also in this volume.
+#
+# NOTE: if you remove or change SSH_PUBLIC_KEY, the old key stays in /config/.ssh/authorized_keys. Remove it there.
+#
+# To give access to the files of another stack, add its volume as an external volume:
+#   services -> ssh -> volumes:   - site:/site
+#   volumes:                      site: { external: true, name: otherstack_wordpress }
+# Set PUID and PGID to the owner of those files.
+# CAUTION: do not mount it inside /config. The image changes the owner of all files in /config at each start.
+
+services:
+  ssh:
+    image: lscr.io/linuxserver/openssh-server:latest
+    hostname: ${COMPOSE_PROJECT_NAME}
+
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=Europe/Amsterdam
+      - USER_NAME=${SSH_USER:-ssh}
+      - PUBLIC_KEY=${SSH_PUBLIC_KEY}
+      - PASSWORD_ACCESS=${SSH_PASSWORD_ACCESS:-false}
+      - USER_PASSWORD=${SSH_PASSWORD}
+      - SUDO_ACCESS=${SSH_SUDO_ACCESS:-false}
+      - LOG_STDOUT=true
+
+    ports:
+      - ${SSH_PORT:-2222}:2222
+
+    volumes:
+      - config:/config
+
+    restart: unless-stopped
+    stop_grace_period: 0s
+
+volumes:
+  config:
+    driver: ${VOLUME_DRIVER-zfs}

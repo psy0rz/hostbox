@@ -511,6 +511,106 @@
                     ]
                 }
             ]
+        },
+        {
+            "type": 3,
+            "id": 11,
+            "title": "OpenSSH server",
+            "description": "SSH, SFTP and SCP access to a separate container",
+            "note": "",
+            "platform": "linux",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "openssh-server/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "SSH_PORT",
+                    "description": "Each stack must have a different port.",
+                    "label": "Public ssh port",
+                    "default": "2222"
+                },
+                {
+                    "name": "SSH_USER",
+                    "label": "Ssh user name",
+                    "default": "ssh"
+                },
+                {
+                    "name": "SSH_PUBLIC_KEY",
+                    "description": "e.g.: 'ssh-ed25519 AAAA... user@host'",
+                    "label": "Ssh public key",
+                    "default": ""
+                },
+                {
+                    "name": "SSH_PASSWORD_ACCESS",
+                    "label": "Password login",
+                    "description": "Allow login with a password. A public key is safer.",
+                    "default": "false",
+                    "select": [
+                        {
+                            "text": "off",
+                            "value": "false",
+                            "default": true
+                        },
+                        {
+                            "text": "on",
+                            "value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "SSH_PASSWORD",
+                    "description": "For password login and for sudo. If it is empty, sudo does not ask for a password.",
+                    "label": "Ssh password (dont use $ in the password!)",
+                    "default": ""
+                },
+                {
+                    "name": "SSH_SUDO_ACCESS",
+                    "label": "Sudo access",
+                    "description": "Allow the ssh user to become root in the container with sudo.",
+                    "default": "false",
+                    "select": [
+                        {
+                            "text": "off",
+                            "value": "false",
+                            "default": true
+                        },
+                        {
+                            "text": "on",
+                            "value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "PUID",
+                    "description": "User id of the ssh user. The user owns new files with this id.",
+                    "label": "User id",
+                    "default": "1000"
+                },
+                {
+                    "name": "PGID",
+                    "description": "Group id of the ssh user",
+                    "label": "Group id",
+                    "default": "1000"
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
+                    "select": [
+                        {
+                            "text": "zfs",
+                            "value": "zfs",
+                            "default": true
+                        },
+                        {
+                            "text": "local",
+                            "value": "local"
+                        }
+                    ]
+                }
+            ]
         }
     ]
 }
