@@ -1,0 +1,45 @@
+{
+    "type": 3,
+    "title": "Mailchannels relay",
+    "description": "Receives mail via proxynet smtp (no auth), and relays it to mailchannels",
+    "platform": "linux",
+    "repository": {
+        "url": "https://github.com/psy0rz/portainer-templates",
+        "stackfile": "mailchannels/docker-compose.yml"
+    },
+    "env": [
+        {
+            "name": "POSTFIX_HOSTNAME",
+            "description": "Hostname of this host server",
+            "label": "Postfix hostname (helo)",
+            "default": "mail.example.com"
+        },
+        {
+            "name": "MAILCHANNELS_USER",
+            "label": "Username",
+            "default": ""
+        },
+        {
+            "name": "MAILCHANNELS_PASSWORD",
+            "label": "Password",
+            "default": " "
+        },
+        {
+            "name": "VOLUME_DRIVER",
+            "label": "Volume driver",
+            "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+            "default": "zfs",
+            "select": [
+                {
+                    "text": "zfs",
+                    "value": "zfs",
+                    "default": true
+                },
+                {
+                    "text": "local",
+                    "value": "local"
+                }
+            ]
+        }
+    ]
+}

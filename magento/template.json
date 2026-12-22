@@ -1,0 +1,98 @@
+{
+    "type": 3,
+    "title": "Magento 2",
+    "description": "Magento 2 server, official images",
+    "note": "",
+    "platform": "linux",
+    "repository": {
+        "url": "https://github.com/psy0rz/portainer-templates",
+        "stackfile": "magento/docker-compose.yml"
+    },
+    "env": [
+        {
+            "name": "TRAEFIK_RULE",
+            "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+            "label": "Traefik rule",
+            "default": "Host(`example.com`) || Host(`www.example.com`)"
+        },
+        {
+            "name": "POSTFIX_HOSTNAME",
+            "description": "Important to not get into spam boxes.",
+            "label": "Postfix hostname",
+            "default": "example.somedomain"
+        },
+        {
+            "name": "MYSQL_ROOT_PASSWORD",
+            "label": "Mysql root password",
+            "default": ""
+        },
+        {
+            "name": "SSH_PORT",
+            "label": "Public ssh port (default=autoselect)",
+            "default": ""
+        },
+        {
+            "name": "SSH_KEY",
+            "label": "Ssh key",
+            "default": ""
+        },
+        {
+            "name": "MARIADB_VERSION",
+            "label": "Mariadb version",
+            "default": "11.4"
+        },
+        {
+            "name": "VARNISH_VERSION",
+            "label": "Varnish version",
+            "default": "7.1.1-1.4.6"
+        },
+        {
+            "name": "NGINX_VERSION",
+            "label": "Nginx version",
+            "default": "1.24-1.4.6"
+        },
+        {
+            "name": "OPENSEARCH_VERSION",
+            "label": "Opensearch version",
+            "default": "2.4-1.4.6"
+        },
+        {
+            "name": "FPM_VERSION",
+            "label": "Php version",
+            "default": "8.4-fpm-1.4.6"
+        },
+        {
+            "name": "CLI_VERSION",
+            "label": "Cli version",
+            "default": "8.4-cli-1.4.6"
+        },
+        {
+            "name": "MAGENTO_RUN_MODE",
+            "label": "Magento run mode",
+            "default": "production"
+        },
+        {
+            "name": "COMPOSE_PROFILES",
+            "description": "Which services to enable: varnish",
+            "label": "Profile list",
+            "default": ""
+        },
+        {
+            "name": "VOLUME_DRIVER",
+            "label": "Volume driver",
+            "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+            "default": "zfs",
+            "select": [
+                {
+                    "text": "zfs",
+                    "value": "zfs",
+                    "default": true
+                },
+                {
+                    "text": "local",
+                    "value": "local"
+                }
+            ]
+        }
+    ]
+}

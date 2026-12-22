@@ -6,8 +6,10 @@ Hostbox turns one Docker server into a hosting platform. `core/` is the platform
 
 | Path | Purpose |
 | --- | --- |
-| `templates.json` | The Portainer app templates list. Portainer reads it from the `main` branch on GitHub. |
 | `<stack>/docker-compose.yml` | One app stack for each template. |
+| `<stack>/template.json` | The Portainer template of the stack. |
+| `templates.json` | The Portainer app templates list. Portainer reads it from the `main` branch on GitHub. `build-templates.sh` generates it: do not edit it. |
+| `build-templates.sh` | Builds `templates.json` from all `<stack>/template.json` files. It needs `jq`. |
 | `core/` | The core stack. Start it with `setup.sh`, not with Portainer. |
 | `stats/` | Grafana and VictoriaMetrics. It has no template. |
 | `zmigrate/` | Python tool (standard library only) that moves a stack and its ZFS volumes to a different server. Refer to `zmigrate/README.md`. |
@@ -31,8 +33,9 @@ Hostbox turns one Docker server into a hosting platform. `core/` is the platform
 Change these files:
 
 1. `<stack>/docker-compose.yml`
-2. `templates.json`: add the entry at the end.
-3. `README.md`: add the title to the list in "Use the templates".
+2. `<stack>/template.json`
+3. `templates.json`: run `./build-templates.sh`. The generated file must be in the same commit.
+4. `README.md`: add the title to the list in "Use the templates".
 
 ### Compose file conventions
 
@@ -80,9 +83,10 @@ networks:
 
 The Mailchannels stack has the host name `mail` (port 25, no login) on `proxynet`. Some other stacks have their own `smtp` service.
 
-### `templates.json` conventions
+### `template.json` conventions
 
-- Use 4 spaces for indentation. Use `"type": 3` (compose stack), `"platform": "linux"`, and the next free `id`. Do not change an existing `id`.
+- Use 4 spaces for indentation. Use `"type": 3` (compose stack) and `"platform": "linux"`.
+- Do not add an `id`. The build script numbers the templates in directory order. An `id` can change safely, because Portainer replaces it with the position in the list.
 - `repository.url` is always `https://github.com/psy0rz/portainer-templates`.
 - Each `env` item has `name`, `label`, `default` and usually `description`. Use `select` for a fixed list of values.
 - Put `TRAEFIK_RULE` first for web stacks. The default is an example rule with `example.com`.
@@ -110,7 +114,7 @@ The Mailchannels stack has the host name `mail` (port 25, no login) on `proxynet
 There are no automated tests and there is no CI. Run these checks after a change:
 
 ```sh
-python3 -m json.tool templates.json > /dev/null
+./build-templates.sh
 COMPOSE_PROJECT_NAME=test docker compose -f <stack>/docker-compose.yml config -q
 sh -n core/setup.sh
 ```

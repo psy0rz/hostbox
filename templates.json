@@ -2,8 +2,8 @@
     "version": "3",
     "templates": [
         {
-            "type": 3,
             "id": 1,
+            "type": 3,
             "title": "Grav CMS vanilla",
             "description": "Default official Grav CMS image",
             "platform": "linux",
@@ -44,110 +44,8 @@
             ]
         },
         {
-            "type": 3,
             "id": 2,
-            "title": "Wordpress vanilla",
-            "description": "Default official wordpress image",
-            "platform": "linux",
-            "note": "<h1>Do not forget to install redis plugin. See stack editor for more info. </h1>",
-            "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "wordpress/docker-compose.yml"
-            },
-            "env": [
-                {
-                    "name": "TRAEFIK_RULE",
-                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
-                    "label": "Traefik rule",
-                    "default": "Host(`example.com`) || Host(`www.example.com`)"
-                },
-                {
-                    "name": "COMPOSE_PROFILES",
-                    "description": "Which services to enable:  db=database",
-                    "label": "Profile list",
-                    "default": " "
-                },
-                {
-                    "name": "VERSION",
-                    "label": "PHP version (php7.3, php7.4, php7.6, php8.0, php8.1, php8.2, php8.3, php8.4, latest)",
-                    "default": "php8.4"
-                },
-                {
-                    "name": "VOLUME_DRIVER",
-                    "label": "Volume driver",
-                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
-                    "default": "zfs",
-                    "select": [
-                        {
-                            "text": "zfs",
-                            "value": "zfs",
-                            "default": true
-                        },
-                        {
-                            "text": "local",
-                            "value": "local"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "type": 3,
-            "id": 3,
-            "title": "Wordpress litespeed",
-            "description": "Openlitespeed server, for Wordpress",
-            "note": "<h1>You'll have to unpack and install wordpress yourself.</h1> <h1>Do not forget to install redis and litespeed plugins. See stack editor for more info. </h1>",
-            "platform": "linux",
-            "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "wordpress-ols/docker-compose.yml"
-            },
-            "env": [
-                {
-                    "name": "TRAEFIK_RULE",
-                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
-                    "label": "Traefik rule",
-                    "default": "Host(`example.com`) || Host(`www.example.com`)"
-                },
-                {
-                    "name": "OLS_VERSION",
-                    "label": "Openlitespeed docker image version (1.7.11-lsphp73, 1.8.1-lsphp74, 1.8.1-lsphp80, 1.8.3lsphp81, 1.8.3-lsphp82, 1.8.3-lsphp83, 1.8.3-lsphp84, latest)",
-                    "default": "1.8.3-lsphp84"
-                },
-                {
-                    "name": "COMPOSE_PROFILES",
-                    "description": "Which services to enable:  db=database",
-                    "label": "Profile list",
-                    "default": " "
-                },
-                {
-                    "name": "CRONTAB",
-                    "description": "e.g.: '* * * * * curl google.com'",
-                    "label": "Crontab",
-                    "default": " "
-                },
-                {
-                    "name": "VOLUME_DRIVER",
-                    "label": "Volume driver",
-                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
-                    "default": "zfs",
-                    "select": [
-                        {
-                            "text": "zfs",
-                            "value": "zfs",
-                            "default": true
-                        },
-                        {
-                            "text": "local",
-                            "value": "local"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "type": 3,
-            "id": 4,
             "title": "Magento 2",
             "description": "Magento 2 server, official images",
             "note": "",
@@ -245,102 +143,8 @@
             ]
         },
         {
+            "id": 3,
             "type": 3,
-            "id": 5,
-            "title": "Shared MariaDB",
-            "description": "Shared via dbnet",
-            "note": "",
-            "platform": "linux",
-            "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "mariadb/docker-compose.yml"
-            },
-            "env": [
-                {
-                    "name": "MARIADB_VERSION",
-                    "label": "MariaDB version",
-                    "default": "11"
-                },
-                {
-                    "name": "MARIADB_ROOT_PASSWORD",
-                    "label": "MariaDB root password (dont use $ in the password!)"
-                },
-                {
-                    "name": "VOLUME_DRIVER",
-                    "label": "Volume driver",
-                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
-                    "default": "zfs",
-                    "select": [
-                        {
-                            "text": "zfs",
-                            "value": "zfs",
-                            "default": true
-                        },
-                        {
-                            "text": "local",
-                            "value": "local"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "type": 3,
-            "id": 6,
-            "title": "Symfony litespeed",
-            "description": "Openlitespeed server, for Symfony",
-            "note": "<h1>You'll have to unpack and install symfony yourself.</h1>",
-            "platform": "linux",
-            "repository": {
-                "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "symfony-ols/docker-compose.yml"
-            },
-            "env": [
-                {
-                    "name": "TRAEFIK_RULE",
-                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
-                    "label": "Traefik rule",
-                    "default": "Host(`example.com`) || Host(`www.example.com`)"
-                },
-                {
-                    "name": "OLS_VERSION",
-                    "label": "Openlitespeed docker image version (1.7.11-lsphp73, 1.8.1-lsphp74, 1.8.1-lsphp80, 1.8.2-lsphp81, 1.8.2-lsphp82, 1.8.2-lsphp83)",
-                    "default": "1.8.1-lsphp82"
-                },
-                {
-                    "name": "COMPOSE_PROFILES",
-                    "description": "Which services to enable: db=database",
-                    "label": "Profile list",
-                    "default": " "
-                },
-                {
-                    "name": "CRONTAB",
-                    "description": "e.g.: '* * * * * curl google.com'",
-                    "label": "Crontab",
-                    "default": " "
-                },
-                {
-                    "name": "VOLUME_DRIVER",
-                    "label": "Volume driver",
-                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
-                    "default": "zfs",
-                    "select": [
-                        {
-                            "text": "zfs",
-                            "value": "zfs",
-                            "default": true
-                        },
-                        {
-                            "text": "local",
-                            "value": "local"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "type": 3,
-            "id": 7,
             "title": "Mailchannels relay",
             "description": "Receives mail via proxynet smtp (no auth), and relays it to mailchannels",
             "platform": "linux",
@@ -385,8 +189,48 @@
             ]
         },
         {
+            "id": 4,
             "type": 3,
-            "id": 8,
+            "title": "Shared MariaDB",
+            "description": "Shared via dbnet",
+            "note": "",
+            "platform": "linux",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "mariadb/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "MARIADB_VERSION",
+                    "label": "MariaDB version",
+                    "default": "11"
+                },
+                {
+                    "name": "MARIADB_ROOT_PASSWORD",
+                    "label": "MariaDB root password (dont use $ in the password!)"
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
+                    "select": [
+                        {
+                            "text": "zfs",
+                            "value": "zfs",
+                            "default": true
+                        },
+                        {
+                            "text": "local",
+                            "value": "local"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "type": 3,
             "title": "MikoPBX",
             "description": "MikoPBX Asterisk based PBX system",
             "note": "<h1>Ddont forget to chown storage and cf volumes to www user 1011</h1>",
@@ -422,33 +266,62 @@
             ]
         },
         {
+            "id": 6,
             "type": 3,
-            "id": 9,
-            "title": "PHPMyAdmin",
-            "description": "PHPMyadmin behind url prefix, in dbnet",
+            "title": "Mosquitto MQTT broker",
+            "description": "Eclipse Mosquitto, with optional login and secure websockets",
+            "note": "The MQTT port and the websocket port are not encrypted. Use secure websockets (wss) over the internet. See stack editor for more info.",
             "platform": "linux",
             "repository": {
                 "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "phpmyadmin/docker-compose.yml"
+                "stackfile": "mosquitto/docker-compose.yml"
             },
             "env": [
                 {
                     "name": "TRAEFIK_RULE",
-                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "description": "For MQTT over secure websockets (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
                     "label": "Traefik rule",
-                    "default": "Host(`docker1.example.com`)"
+                    "default": "Host(`mqtt.example.com`)"
                 },
                 {
-                    "name": "DB_HOST",
-                    "description": "Database host to connect to (default=db1)",
-                    "label": "Database host",
-                    "default": "db1"
+                    "name": "MQTT_PORT",
+                    "description": "Not encrypted. Each stack must have a different port. Use 127.0.0.1:1883 to make it available only on the server itself.",
+                    "label": "Public MQTT port",
+                    "default": "1883"
                 },
                 {
-                    "name": "PREFIX",
-                    "description": "URL prefix to access phpmyadmin (default=/phpmyadmin)",
-                    "label": "URL Prefix",
-                    "default": "/phpmyadmin"
+                    "name": "MQTT_WEBSOCKET_PORT",
+                    "description": "Direct access without Traefik. Not encrypted. Each stack must have a different port. Use 127.0.0.1:9001 to make it available only on the server itself.",
+                    "label": "Public websocket port",
+                    "default": "9001"
+                },
+                {
+                    "name": "MQTT_AUTHENTICATION",
+                    "label": "Authentication",
+                    "description": "If it is off, everyone who can connect can read and write all messages.",
+                    "default": "true",
+                    "select": [
+                        {
+                            "text": "on",
+                            "value": "true",
+                            "default": true
+                        },
+                        {
+                            "text": "off",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "MQTT_USER",
+                    "label": "MQTT user name",
+                    "default": "mqtt"
+                },
+                {
+                    "name": "MQTT_PASSWORD",
+                    "description": "Mandatory if authentication is on. See stack editor to add more users.",
+                    "label": "MQTT password (dont use $ in the password!)",
+                    "default": ""
                 },
                 {
                     "name": "VOLUME_DRIVER",
@@ -470,8 +343,8 @@
             ]
         },
         {
+            "id": 7,
             "type": 3,
-            "id": 10,
             "title": "Nextcloud",
             "description": "Nextcloud - Open source content collaboration platform",
             "note": "",
@@ -513,8 +386,74 @@
             ]
         },
         {
+            "id": 8,
             "type": 3,
-            "id": 11,
+            "title": "Node-RED",
+            "description": "Low-code programming for event-driven applications",
+            "note": "The login protects only the editor. HTTP endpoints and dashboards in your flows are public. See stack editor for more info.",
+            "platform": "linux",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "nodered/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "TRAEFIK_RULE",
+                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "label": "Traefik rule",
+                    "default": "Host(`nodered.example.com`)"
+                },
+                {
+                    "name": "TRAEFIK_MIDDLEWARES",
+                    "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+                    "label": "Authelia login",
+                    "default": "",
+                    "select": [
+                        {
+                            "text": "off",
+                            "value": "",
+                            "default": true
+                        },
+                        {
+                            "text": "on",
+                            "value": "auth"
+                        }
+                    ]
+                },
+                {
+                    "name": "NODE_RED_USER",
+                    "description": "For the login to the editor",
+                    "label": "Node-RED user name",
+                    "default": "admin"
+                },
+                {
+                    "name": "NODE_RED_PASSWORD",
+                    "description": "Mandatory. Use a strong password: a user of the editor can run all commands in the container.",
+                    "label": "Node-RED password (dont use $ in the password!)",
+                    "default": ""
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
+                    "select": [
+                        {
+                            "text": "zfs",
+                            "value": "zfs",
+                            "default": true
+                        },
+                        {
+                            "text": "local",
+                            "value": "local"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "type": 3,
             "title": "OpenSSH server",
             "description": "SSH, SFTP and SCP access to a separate container",
             "note": "",
@@ -625,62 +564,33 @@
             ]
         },
         {
+            "id": 10,
             "type": 3,
-            "id": 12,
-            "title": "Mosquitto MQTT broker",
-            "description": "Eclipse Mosquitto, with optional login and secure websockets",
-            "note": "The MQTT port and the websocket port are not encrypted. Use secure websockets (wss) over the internet. See stack editor for more info.",
+            "title": "PHPMyAdmin",
+            "description": "PHPMyadmin behind url prefix, in dbnet",
             "platform": "linux",
             "repository": {
                 "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "mosquitto/docker-compose.yml"
+                "stackfile": "phpmyadmin/docker-compose.yml"
             },
             "env": [
                 {
                     "name": "TRAEFIK_RULE",
-                    "description": "For MQTT over secure websockets (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
                     "label": "Traefik rule",
-                    "default": "Host(`mqtt.example.com`)"
+                    "default": "Host(`docker1.example.com`)"
                 },
                 {
-                    "name": "MQTT_PORT",
-                    "description": "Not encrypted. Each stack must have a different port. Use 127.0.0.1:1883 to make it available only on the server itself.",
-                    "label": "Public MQTT port",
-                    "default": "1883"
+                    "name": "DB_HOST",
+                    "description": "Database host to connect to (default=db1)",
+                    "label": "Database host",
+                    "default": "db1"
                 },
                 {
-                    "name": "MQTT_WEBSOCKET_PORT",
-                    "description": "Direct access without Traefik. Not encrypted. Each stack must have a different port. Use 127.0.0.1:9001 to make it available only on the server itself.",
-                    "label": "Public websocket port",
-                    "default": "9001"
-                },
-                {
-                    "name": "MQTT_AUTHENTICATION",
-                    "label": "Authentication",
-                    "description": "If it is off, everyone who can connect can read and write all messages.",
-                    "default": "true",
-                    "select": [
-                        {
-                            "text": "on",
-                            "value": "true",
-                            "default": true
-                        },
-                        {
-                            "text": "off",
-                            "value": "false"
-                        }
-                    ]
-                },
-                {
-                    "name": "MQTT_USER",
-                    "label": "MQTT user name",
-                    "default": "mqtt"
-                },
-                {
-                    "name": "MQTT_PASSWORD",
-                    "description": "Mandatory if authentication is on. See stack editor to add more users.",
-                    "label": "MQTT password (dont use $ in the password!)",
-                    "default": ""
+                    "name": "PREFIX",
+                    "description": "URL prefix to access phpmyadmin (default=/phpmyadmin)",
+                    "label": "URL Prefix",
+                    "default": "/phpmyadmin"
                 },
                 {
                     "name": "VOLUME_DRIVER",
@@ -702,51 +612,141 @@
             ]
         },
         {
+            "id": 11,
             "type": 3,
-            "id": 13,
-            "title": "Node-RED",
-            "description": "Low-code programming for event-driven applications",
-            "note": "The login protects only the editor. HTTP endpoints and dashboards in your flows are public. See stack editor for more info.",
+            "title": "Symfony litespeed",
+            "description": "Openlitespeed server, for Symfony",
+            "note": "<h1>You'll have to unpack and install symfony yourself.</h1>",
             "platform": "linux",
             "repository": {
                 "url": "https://github.com/psy0rz/portainer-templates",
-                "stackfile": "nodered/docker-compose.yml"
+                "stackfile": "symfony-ols/docker-compose.yml"
             },
             "env": [
                 {
                     "name": "TRAEFIK_RULE",
                     "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
                     "label": "Traefik rule",
-                    "default": "Host(`nodered.example.com`)"
+                    "default": "Host(`example.com`) || Host(`www.example.com`)"
                 },
                 {
-                    "name": "TRAEFIK_MIDDLEWARES",
-                    "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
-                    "label": "Authelia login",
-                    "default": "",
+                    "name": "OLS_VERSION",
+                    "label": "Openlitespeed docker image version (1.7.11-lsphp73, 1.8.1-lsphp74, 1.8.1-lsphp80, 1.8.2-lsphp81, 1.8.2-lsphp82, 1.8.2-lsphp83)",
+                    "default": "1.8.1-lsphp82"
+                },
+                {
+                    "name": "COMPOSE_PROFILES",
+                    "description": "Which services to enable: db=database",
+                    "label": "Profile list",
+                    "default": " "
+                },
+                {
+                    "name": "CRONTAB",
+                    "description": "e.g.: '* * * * * curl google.com'",
+                    "label": "Crontab",
+                    "default": " "
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
                     "select": [
                         {
-                            "text": "off",
-                            "value": "",
+                            "text": "zfs",
+                            "value": "zfs",
                             "default": true
                         },
                         {
-                            "text": "on",
-                            "value": "auth"
+                            "text": "local",
+                            "value": "local"
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "type": 3,
+            "title": "Wordpress litespeed",
+            "description": "Openlitespeed server, for Wordpress",
+            "note": "<h1>You'll have to unpack and install wordpress yourself.</h1> <h1>Do not forget to install redis and litespeed plugins. See stack editor for more info. </h1>",
+            "platform": "linux",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "wordpress-ols/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "TRAEFIK_RULE",
+                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "label": "Traefik rule",
+                    "default": "Host(`example.com`) || Host(`www.example.com`)"
                 },
                 {
-                    "name": "NODE_RED_USER",
-                    "description": "For the login to the editor",
-                    "label": "Node-RED user name",
-                    "default": "admin"
+                    "name": "OLS_VERSION",
+                    "label": "Openlitespeed docker image version (1.7.11-lsphp73, 1.8.1-lsphp74, 1.8.1-lsphp80, 1.8.3lsphp81, 1.8.3-lsphp82, 1.8.3-lsphp83, 1.8.3-lsphp84, latest)",
+                    "default": "1.8.3-lsphp84"
                 },
                 {
-                    "name": "NODE_RED_PASSWORD",
-                    "description": "Mandatory. Use a strong password: a user of the editor can run all commands in the container.",
-                    "label": "Node-RED password (dont use $ in the password!)",
-                    "default": ""
+                    "name": "COMPOSE_PROFILES",
+                    "description": "Which services to enable:  db=database",
+                    "label": "Profile list",
+                    "default": " "
+                },
+                {
+                    "name": "CRONTAB",
+                    "description": "e.g.: '* * * * * curl google.com'",
+                    "label": "Crontab",
+                    "default": " "
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
+                    "select": [
+                        {
+                            "text": "zfs",
+                            "value": "zfs",
+                            "default": true
+                        },
+                        {
+                            "text": "local",
+                            "value": "local"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 13,
+            "type": 3,
+            "title": "Wordpress vanilla",
+            "description": "Default official wordpress image",
+            "platform": "linux",
+            "note": "<h1>Do not forget to install redis plugin. See stack editor for more info. </h1>",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "wordpress/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "TRAEFIK_RULE",
+                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "label": "Traefik rule",
+                    "default": "Host(`example.com`) || Host(`www.example.com`)"
+                },
+                {
+                    "name": "COMPOSE_PROFILES",
+                    "description": "Which services to enable:  db=database",
+                    "label": "Profile list",
+                    "default": " "
+                },
+                {
+                    "name": "VERSION",
+                    "label": "PHP version (php7.3, php7.4, php7.6, php8.0, php8.1, php8.2, php8.3, php8.4, latest)",
+                    "default": "php8.4"
                 },
                 {
                     "name": "VOLUME_DRIVER",

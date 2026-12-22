@@ -1,0 +1,76 @@
+{
+    "type": 3,
+    "title": "Mosquitto MQTT broker",
+    "description": "Eclipse Mosquitto, with optional login and secure websockets",
+    "note": "The MQTT port and the websocket port are not encrypted. Use secure websockets (wss) over the internet. See stack editor for more info.",
+    "platform": "linux",
+    "repository": {
+        "url": "https://github.com/psy0rz/portainer-templates",
+        "stackfile": "mosquitto/docker-compose.yml"
+    },
+    "env": [
+        {
+            "name": "TRAEFIK_RULE",
+            "description": "For MQTT over secure websockets (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+            "label": "Traefik rule",
+            "default": "Host(`mqtt.example.com`)"
+        },
+        {
+            "name": "MQTT_PORT",
+            "description": "Not encrypted. Each stack must have a different port. Use 127.0.0.1:1883 to make it available only on the server itself.",
+            "label": "Public MQTT port",
+            "default": "1883"
+        },
+        {
+            "name": "MQTT_WEBSOCKET_PORT",
+            "description": "Direct access without Traefik. Not encrypted. Each stack must have a different port. Use 127.0.0.1:9001 to make it available only on the server itself.",
+            "label": "Public websocket port",
+            "default": "9001"
+        },
+        {
+            "name": "MQTT_AUTHENTICATION",
+            "label": "Authentication",
+            "description": "If it is off, everyone who can connect can read and write all messages.",
+            "default": "true",
+            "select": [
+                {
+                    "text": "on",
+                    "value": "true",
+                    "default": true
+                },
+                {
+                    "text": "off",
+                    "value": "false"
+                }
+            ]
+        },
+        {
+            "name": "MQTT_USER",
+            "label": "MQTT user name",
+            "default": "mqtt"
+        },
+        {
+            "name": "MQTT_PASSWORD",
+            "description": "Mandatory if authentication is on. See stack editor to add more users.",
+            "label": "MQTT password (dont use $ in the password!)",
+            "default": ""
+        },
+        {
+            "name": "VOLUME_DRIVER",
+            "label": "Volume driver",
+            "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+            "default": "zfs",
+            "select": [
+                {
+                    "text": "zfs",
+                    "value": "zfs",
+                    "default": true
+                },
+                {
+                    "text": "local",
+                    "value": "local"
+                }
+            ]
+        }
+    ]
+}

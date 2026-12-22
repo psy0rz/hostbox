@@ -1,0 +1,47 @@
+{
+    "type": 3,
+    "title": "PHPMyAdmin",
+    "description": "PHPMyadmin behind url prefix, in dbnet",
+    "platform": "linux",
+    "repository": {
+        "url": "https://github.com/psy0rz/portainer-templates",
+        "stackfile": "phpmyadmin/docker-compose.yml"
+    },
+    "env": [
+        {
+            "name": "TRAEFIK_RULE",
+            "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+            "label": "Traefik rule",
+            "default": "Host(`docker1.example.com`)"
+        },
+        {
+            "name": "DB_HOST",
+            "description": "Database host to connect to (default=db1)",
+            "label": "Database host",
+            "default": "db1"
+        },
+        {
+            "name": "PREFIX",
+            "description": "URL prefix to access phpmyadmin (default=/phpmyadmin)",
+            "label": "URL Prefix",
+            "default": "/phpmyadmin"
+        },
+        {
+            "name": "VOLUME_DRIVER",
+            "label": "Volume driver",
+            "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+            "default": "zfs",
+            "select": [
+                {
+                    "text": "zfs",
+                    "value": "zfs",
+                    "default": true
+                },
+                {
+                    "text": "local",
+                    "value": "local"
+                }
+            ]
+        }
+    ]
+}
