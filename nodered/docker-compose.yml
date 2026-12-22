@@ -26,6 +26,10 @@ services:
   nodered:
     image: nodered/node-red:5
 
+    # The script starts as root, because a new zfs volume belongs to root and the node-red user cannot write to it.
+    # Node-RED itself runs as the node-red user.
+    user: root
+
     environment:
       - TZ=Europe/Amsterdam
       - NODE_RED_USER=${NODE_RED_USER:-admin}
@@ -63,7 +67,8 @@ services:
         };
         END_OF_SETTINGS
 
-        exec ./entrypoint.sh --settings /data/settings-with-login.js
+        chown -R node-red:node-red /data
+        exec su node-red -s /bin/bash -c "exec ./entrypoint.sh --settings /data/settings-with-login.js"
 
     volumes:
       - data:/data
