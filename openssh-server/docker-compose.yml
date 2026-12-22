@@ -1,6 +1,7 @@
 # OpenSSH server, for ssh, sftp and scp access to a separate container.
 #
 # Connect with: ssh -p SSH_PORT SSH_USER@host
+# Or with mosh: mosh -p 60000:60010 --ssh="ssh -p SSH_PORT" SSH_USER@host   (-p is the MOSH_PORTS range, with a ":")
 #
 # The home directory of the user is /config. The host keys and authorized_keys are also in this volume.
 #
@@ -27,9 +28,15 @@ services:
       - USER_PASSWORD=${SSH_PASSWORD}
       - SUDO_ACCESS=${SSH_SUDO_ACCESS:-false}
       - LOG_STDOUT=true
+      # Installs the packages in INSTALL_PACKAGES each time a new container starts. Separate the names with "|".
+      # NOTE: if one name is wrong, no packages are installed. The error shows only in the container log.
+      - DOCKER_MODS=linuxserver/mods:universal-package-install
+      - INSTALL_PACKAGES=${APK_PACKAGES-tmux|mosh|git|rsync|mc}
 
     ports:
       - ${SSH_PORT:-2222}:2222
+      # For mosh. The port numbers outside and inside the container must be the same.
+      - ${MOSH_PORTS:-60000-60010}:${MOSH_PORTS:-60000-60010}/udp
 
     volumes:
       - config:/config

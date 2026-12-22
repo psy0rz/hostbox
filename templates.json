@@ -531,6 +531,12 @@
                     "default": "2222"
                 },
                 {
+                    "name": "MOSH_PORTS",
+                    "description": "Public UDP port range for mosh, one port per session. Each stack must have a different range.",
+                    "label": "Mosh UDP ports",
+                    "default": "60000-60010"
+                },
+                {
                     "name": "SSH_USER",
                     "label": "Ssh user name",
                     "default": "ssh"
@@ -580,6 +586,12 @@
                             "value": "true"
                         }
                     ]
+                },
+                {
+                    "name": "APK_PACKAGES",
+                    "description": "Separate the names with a | character, e.g.: 'rsync|git|nano'. If one name is wrong, no packages are installed.",
+                    "label": "Extra Alpine packages",
+                    "default": "tmux|mosh|git|rsync|mc"
                 },
                 {
                     "name": "PUID",
