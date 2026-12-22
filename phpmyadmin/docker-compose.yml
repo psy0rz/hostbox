@@ -19,7 +19,7 @@ services:
       
       #https
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.entrypoints=websecure
-      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=PathPrefix(`${PREFIX}`) && ${TRAEFIK_RULE}
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=PathPrefix(`${PREFIX}`) && (${TRAEFIK_RULE})
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls.certresolver=myzerossl 
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls=true
       # "auth" puts the Authelia login of the core stack in front of all pages. Empty: no Authelia login.
