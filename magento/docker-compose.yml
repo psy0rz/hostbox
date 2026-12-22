@@ -19,6 +19,8 @@ services:
       #https
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.entrypoints=websecure
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.rule=${TRAEFIK_RULE}
+      # "auth" puts the Authelia login of the core stack in front of all pages. Empty: no Authelia login.
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.middlewares=${TRAEFIK_MIDDLEWARES:-}
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.tls.certresolver=myzerossl 
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.tls=true
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-varnish.priority=2
@@ -55,6 +57,8 @@ services:
       #https
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.entrypoints=websecure
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.rule=${TRAEFIK_RULE}
+      # "auth" puts the Authelia login of the core stack in front of all pages. Empty: no Authelia login.
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.middlewares=${TRAEFIK_MIDDLEWARES:-}
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.tls.certresolver=myzerossl 
       # - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.tls=true
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-web.priority=1

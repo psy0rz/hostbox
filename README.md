@@ -117,7 +117,7 @@ The overview page shows a list of all Traefik routers under the admin prefix. Th
 
 ### Login
 
-The generic `auth` middleware protects the overview, Portainer, the Traefik dashboard, the logs and the CrowdSec web UI. Other templates can also use this middleware to protect web interfaces.
+The generic `auth` middleware protects the overview, Portainer, the Traefik dashboard, the logs and the CrowdSec web UI. Most web templates can also use this middleware: set "Authelia login" to "on" when you deploy the template. This works only for `DOMAIN` and its subdomains. Webhooks and API clients cannot log in, so they do not work when the login is on.
 
 * The `auth` middleware sends you to the Authelia login page at `https://DOMAIN/authelia/`. Authelia is not under `ADMIN_PREFIX`, because Authelia accepts only a path with one segment of letters and digits.
 * The user is `admin`. `setup.sh` sets the password.

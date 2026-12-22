@@ -16,6 +16,23 @@
             "default": "Host(`example.com`) || Host(`www.example.com`)"
         },
         {
+            "name": "TRAEFIK_MIDDLEWARES",
+            "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+            "label": "Authelia login",
+            "default": "",
+            "select": [
+                {
+                    "text": "off",
+                    "value": "",
+                    "default": true
+                },
+                {
+                    "text": "on",
+                    "value": "auth"
+                }
+            ]
+        },
+        {
             "name": "COMPOSE_PROFILES",
             "description": "Which services to enable:  db=database",
             "label": "Profile list",

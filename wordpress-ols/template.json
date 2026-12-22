@@ -16,6 +16,23 @@
             "default": "Host(`example.com`) || Host(`www.example.com`)"
         },
         {
+            "name": "TRAEFIK_MIDDLEWARES",
+            "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+            "label": "Authelia login",
+            "default": "",
+            "select": [
+                {
+                    "text": "off",
+                    "value": "",
+                    "default": true
+                },
+                {
+                    "text": "on",
+                    "value": "auth"
+                }
+            ]
+        },
+        {
             "name": "OLS_VERSION",
             "label": "Openlitespeed docker image version (1.7.11-lsphp73, 1.8.1-lsphp74, 1.8.1-lsphp80, 1.8.3lsphp81, 1.8.3-lsphp82, 1.8.3-lsphp83, 1.8.3-lsphp84, latest)",
             "default": "1.8.3-lsphp84"

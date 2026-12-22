@@ -15,6 +15,23 @@
             "default": "Host(`example.com`) || Host(`www.example.com`)"
         },
         {
+            "name": "TRAEFIK_MIDDLEWARES",
+            "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+            "label": "Authelia login",
+            "default": "",
+            "select": [
+                {
+                    "text": "off",
+                    "value": "",
+                    "default": true
+                },
+                {
+                    "text": "on",
+                    "value": "auth"
+                }
+            ]
+        },
+        {
             "name": "POSTFIX_HOSTNAME",
             "description": "Important to not get into spam boxes.",
             "label": "Postfix hostname",

@@ -15,6 +15,23 @@
             "default": "Host(`docker1.example.com`)"
         },
         {
+            "name": "TRAEFIK_MIDDLEWARES",
+            "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+            "label": "Authelia login",
+            "default": "",
+            "select": [
+                {
+                    "text": "off",
+                    "value": "",
+                    "default": true
+                },
+                {
+                    "text": "on",
+                    "value": "auth"
+                }
+            ]
+        },
+        {
             "name": "DB_HOST",
             "description": "Database host to connect to (default=db1)",
             "label": "Database host",
