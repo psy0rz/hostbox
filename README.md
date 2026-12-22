@@ -165,6 +165,7 @@ These templates are available:
 * MikoPBX
 * Mailchannels relay
 * OpenSSH server
+* Mosquitto MQTT broker
 
 ## Backups
 

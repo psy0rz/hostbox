@@ -1,0 +1,110 @@
+# Mosquitto MQTT broker.
+#
+# Connect with:
+#   MQTT:                         host:MQTT_PORT (not encrypted)
+#   MQTT over secure websockets:  wss://your-host/ (port 443, through Traefik, with the host of TRAEFIK_RULE)
+#   MQTT over websockets:         ws://host:MQTT_WEBSOCKET_PORT/ (not encrypted)
+#   From stacks on proxynet:      use the container name of this stack, port 1883 or 9001 (websockets)
+#
+# CAUTION: MQTT_PORT and MQTT_WEBSOCKET_PORT are not encrypted. The password goes over the network as plain text.
+# Use wss over the internet.
+# To make a port available only on the server itself, put 127.0.0.1: before it, for example 127.0.0.1:1883.
+#
+# With MQTT_AUTHENTICATION=false, clients do not log in, and the broker ignores all user names and passwords.
+# CAUTION: then everyone who can connect can read and write all messages, also through wss (Traefik).
+#
+# With MQTT_AUTHENTICATION=true (default), all clients must log in. Each start sets the password of MQTT_USER again. Other users do not change.
+# To add or change a user (type the password when the command asks for it):
+#   docker exec -it -u mosquitto <container> mosquitto_passwd /mosquitto/config/passwords <user>
+# To remove a user:
+#   docker exec -u mosquitto <container> mosquitto_passwd -D /mosquitto/config/passwords <user>
+# Then load the changes:
+#   docker kill -s HUP <container>
+#
+# NOTE: if you change MQTT_USER, the old user stays in the password file. Remove it there.
+#
+# For extra settings (for example acl_file), put *.conf files in /mosquitto/config/conf.d and restart the container.
+# Each start overwrites /mosquitto/config/mosquitto.conf.
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+
+    environment:
+      - TZ=Europe/Amsterdam
+      - MQTT_AUTHENTICATION=${MQTT_AUTHENTICATION:-true}
+      - MQTT_USER=${MQTT_USER:-mqtt}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+
+    # The script makes the config file, because a stack from a template cannot mount files from the repository.
+    # $$ escapes $ for docker compose interpolation.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        mkdir -p /mosquitto/config/conf.d
+        cat > /mosquitto/config/mosquitto.conf <<'END_OF_CONFIG'
+        log_dest stdout
+        persistence true
+        persistence_location /mosquitto/data/
+
+        listener 1883
+        protocol mqtt
+
+        listener 9001
+        protocol websockets
+
+        include_dir /mosquitto/config/conf.d
+        END_OF_CONFIG
+
+        if [ "$$MQTT_AUTHENTICATION" = "false" ]; then
+          echo "WARNING: authentication is off. All clients can connect without a login."
+          echo "allow_anonymous true" >> /mosquitto/config/mosquitto.conf
+        else
+          if [ -z "$$MQTT_PASSWORD" ]; then
+            echo "ERROR: set MQTT_PASSWORD, or set MQTT_AUTHENTICATION to false."
+            exit 1
+          fi
+          echo "allow_anonymous false" >> /mosquitto/config/mosquitto.conf
+          echo "password_file /mosquitto/config/passwords" >> /mosquitto/config/mosquitto.conf
+
+          touch /mosquitto/config/passwords
+          chown root:root /mosquitto/config/passwords
+          chmod 0600 /mosquitto/config/passwords
+          mosquitto_passwd -b /mosquitto/config/passwords "$$MQTT_USER" "$$MQTT_PASSWORD"
+        fi
+
+        chown -R mosquitto:mosquitto /mosquitto/config /mosquitto/data
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+
+    ports:
+      - ${MQTT_PORT:-1883}:1883
+      - ${MQTT_WEBSOCKET_PORT:-9001}:9001
+
+    volumes:
+      - config:/mosquitto/config
+      - data:/mosquitto/data
+
+    labels:
+      - traefik.enable=true
+
+      #https (websockets)
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.entrypoints=websecure
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=${TRAEFIK_RULE}
+      - traefik.http.services.${COMPOSE_PROJECT_NAME}-https.loadbalancer.server.port=9001
+
+    networks:
+      - proxynet
+      - default
+
+    # No "stop_grace_period: 0s" here: mosquitto writes retained messages and sessions to disk when it stops.
+    restart: unless-stopped
+
+networks:
+  proxynet:
+    name: proxynet
+
+volumes:
+  config:
+    driver: ${VOLUME_DRIVER-zfs}
+  data:
+    driver: ${VOLUME_DRIVER-zfs}
