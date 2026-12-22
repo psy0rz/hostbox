@@ -1,0 +1,94 @@
+# Node-RED, low-code programming for event-driven applications.
+#
+# Editor: https://your-host/ (through Traefik, with the host of TRAEFIK_RULE)
+#
+# The login protects only the editor and its admin API.
+# CAUTION: "http in" nodes, websocket nodes and dashboards in your flows are public. Everyone can open them.
+# To protect the "http in" nodes, set httpNodeAuth in /data/settings.js.
+#
+# To protect everything with the Authelia login of the core stack, set TRAEFIK_MIDDLEWARES=auth.
+# This works only if the host in TRAEFIK_RULE is DOMAIN of the core stack, or a subdomain of it. Other hosts get status 400.
+# NOTE: then other systems cannot call the "http in" nodes (for example webhooks), because they cannot log in.
+# The Node-RED login stays on: containers on proxynet can connect without Traefik.
+#
+# CAUTION: a user of the editor can run all commands in this container, and can connect to all containers on proxynet.
+# Use a strong password.
+#
+# All data is in /data: the flows, the credentials, the extra nodes and settings.js.
+# To change settings, edit /data/settings.js and restart the container.
+# NODE_RED_USER and NODE_RED_PASSWORD replace adminAuth in settings.js at each start.
+#
+# To connect to the mosquitto stack, use the container name of that stack as the server, port 1883.
+#
+# To receive other connections (for example with a "tcp in" node), add a "ports:" section to the service.
+
+services:
+  nodered:
+    image: nodered/node-red:5
+
+    environment:
+      - TZ=Europe/Amsterdam
+      - NODE_RED_USER=${NODE_RED_USER:-admin}
+      - NODE_RED_PASSWORD=${NODE_RED_PASSWORD}
+
+    # The script makes the login settings, because a stack from a template cannot mount files from the repository.
+    # $$ escapes $ for docker compose interpolation.
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        if [ -z "$$NODE_RED_PASSWORD" ]; then
+          echo "ERROR: set NODE_RED_PASSWORD."
+          exit 1
+        fi
+
+        if [ ! -e /data/settings.js ]; then
+          cp node_modules/node-red/settings.js /data/settings.js
+        fi
+
+        cat > /data/settings-with-login.js <<'END_OF_SETTINGS'
+        // Each start overwrites this file. Edit settings.js instead.
+        const bcrypt = require("bcryptjs");
+        const userSettings = require("./settings.js");
+
+        module.exports = {
+            ...userSettings,
+            adminAuth: {
+                type: "credentials",
+                users: [{
+                    username: process.env.NODE_RED_USER,
+                    password: bcrypt.hashSync(process.env.NODE_RED_PASSWORD, 10),
+                    permissions: "*"
+                }]
+            }
+        };
+        END_OF_SETTINGS
+
+        exec ./entrypoint.sh --settings /data/settings-with-login.js
+
+    volumes:
+      - data:/data
+
+    labels:
+      - traefik.enable=true
+
+      #https
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.entrypoints=websecure
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=${TRAEFIK_RULE}
+      - traefik.http.services.${COMPOSE_PROJECT_NAME}-https.loadbalancer.server.port=1880
+      # "auth" puts the Authelia login of the core stack in front of all pages. Empty: no Authelia login.
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.middlewares=${TRAEFIK_MIDDLEWARES:-}
+
+    networks:
+      - proxynet
+      - default
+
+    # No "stop_grace_period: 0s" here: Node-RED stops the flows and writes context data to disk when it stops.
+    restart: unless-stopped
+
+networks:
+  proxynet:
+    name: proxynet
+
+volumes:
+  data:
+    driver: ${VOLUME_DRIVER-zfs}

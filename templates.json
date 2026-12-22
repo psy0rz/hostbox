@@ -700,6 +700,72 @@
                     ]
                 }
             ]
+        },
+        {
+            "type": 3,
+            "id": 13,
+            "title": "Node-RED",
+            "description": "Low-code programming for event-driven applications",
+            "note": "The login protects only the editor. HTTP endpoints and dashboards in your flows are public. See stack editor for more info.",
+            "platform": "linux",
+            "repository": {
+                "url": "https://github.com/psy0rz/portainer-templates",
+                "stackfile": "nodered/docker-compose.yml"
+            },
+            "env": [
+                {
+                    "name": "TRAEFIK_RULE",
+                    "description": "Traefik rule (https://doc.traefik.io/traefik/v3.0/routing/routers/#rule)",
+                    "label": "Traefik rule",
+                    "default": "Host(`nodered.example.com`)"
+                },
+                {
+                    "name": "TRAEFIK_MIDDLEWARES",
+                    "description": "Puts the Authelia login of the server in front of all pages. Works only for the server domain and its subdomains.",
+                    "label": "Authelia login",
+                    "default": "",
+                    "select": [
+                        {
+                            "text": "off",
+                            "value": "",
+                            "default": true
+                        },
+                        {
+                            "text": "on",
+                            "value": "auth"
+                        }
+                    ]
+                },
+                {
+                    "name": "NODE_RED_USER",
+                    "description": "For the login to the editor",
+                    "label": "Node-RED user name",
+                    "default": "admin"
+                },
+                {
+                    "name": "NODE_RED_PASSWORD",
+                    "description": "Mandatory. Use a strong password: a user of the editor can run all commands in the container.",
+                    "label": "Node-RED password (dont use $ in the password!)",
+                    "default": ""
+                },
+                {
+                    "name": "VOLUME_DRIVER",
+                    "label": "Volume driver",
+                    "description": "Docker volume driver: zfs (ZFS dataset per volume) or local (default docker driver)",
+                    "default": "zfs",
+                    "select": [
+                        {
+                            "text": "zfs",
+                            "value": "zfs",
+                            "default": true
+                        },
+                        {
+                            "text": "local",
+                            "value": "local"
+                        }
+                    ]
+                }
+            ]
         }
     ]
 }

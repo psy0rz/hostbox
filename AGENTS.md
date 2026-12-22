@@ -68,7 +68,8 @@ networks:
 
 - Router, service and middleware names must start with `${COMPOSE_PROJECT_NAME}`, because they are global in Traefik.
 - Do not add TLS or certificate labels. The `websecure` entrypoint sets the certificate resolver and the CrowdSec middleware for all routers.
-- To put a web interface behind the admin login, add `traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.middlewares=auth`.
+- To let the user put the Authelia login in front of a site, add `traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.middlewares=${TRAEFIK_MIDDLEWARES:-}` and the template variable `TRAEFIK_MIDDLEWARES` (a `select` with off and on). Example: `nodered`. The value is `auth` or empty. A space is not empty: Traefik then disables the router (404).
+- The Authelia login works only for `DOMAIN` of the core stack and its subdomains, because the session cookie is for `DOMAIN`. Other hosts get status 400.
 
 ### Networks
 

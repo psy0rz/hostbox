@@ -166,6 +166,7 @@ These templates are available:
 * Mailchannels relay
 * OpenSSH server
 * Mosquitto MQTT broker
+* Node-RED
 
 ## Backups
 
